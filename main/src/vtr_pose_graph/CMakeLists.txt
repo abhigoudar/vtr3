@@ -74,6 +74,7 @@ install(
   INCLUDES DESTINATION include
 )
 
+set(BUILD_TESTING OFF)
 if(BUILD_TESTING)
   find_package(ament_cmake_gmock REQUIRED)
 

@@ -22,6 +22,7 @@
 
 #include <memory>
 #include <map>
+#define WITHOUT_NUMPY
 #include "matplotlibcpp.h" // experimental plotting
 #include "vtr_path_planning/cbit/utils.hpp"
 

@@ -46,7 +46,7 @@ struct TestTactic : public StateMachine::Tactic {
       const tactic::EdgeTransform& T_twig_branch = tactic::EdgeTransform(true),
       bool publish = false) override {
     LOG(WARNING) << "Setting path to " << path << ", trunk sid " << trunk_sid
-                 << ", T_twig_branch " << T_twig_branch << ", with publish "
+                 << ", T_twig_branch " << T_twig_branch.matrix() << ", with publish "
                  << publish;
   }
 

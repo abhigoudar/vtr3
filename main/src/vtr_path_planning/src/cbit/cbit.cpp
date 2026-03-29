@@ -329,7 +329,7 @@ auto CBIT::computeCommand_(RobotState& robot_state) -> Command {
     // Store the transform T_c_w (from costmap to world)
     costmap_ptr->T_c_w = T_start_vertex.inverse(); // note that T_start_vertex is T_w_c if we want to bring keypoints to the world frame
     // Store the grid resolution
-    CLOG(DEBUG, "cbit.obstacle_filtering") << "The costmap to world transform is: " << T_start_vertex.inverse();
+    // CLOG(DEBUG, "cbit.obstacle_filtering") << "The costmap to world transform is: " << T_start_vertex.inverse();s
 
     // Storing sequences of costmaps for temporal filtering purposes
     // For the first x iterations, fill the obstacle vector
@@ -388,7 +388,7 @@ auto CBIT::computeCommand_(RobotState& robot_state) -> Command {
       Eigen::Matrix<double, 6, 1> xi_p_r_in_r(-dt * w_p_r_in_r);
       T_p_r_extp = T_p_r * tactic::EdgeTransform(xi_p_r_in_r);
 
-      CLOG(DEBUG, "cbit.debug") << "New extrapolated pose:"  << T_p_r_extp;
+      CLOG(DEBUG, "cbit.debug") << "New extrapolated pose:"  << T_p_r_extp.matrix();
     }
 
     lgmath::se3::Transformation T0 = T_p_r_extp;

@@ -48,6 +48,7 @@ target_include_directories(${PROJECT_NAME}_storage
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
 )
+target_link_libraries(${PROJECT_NAME}_storage yaml-cpp)
 # accessor
 file(GLOB_RECURSE ACCESSOR_SRC src/accessor/*.cpp)
 add_library(${PROJECT_NAME}_accessor SHARED ${ACCESSOR_SRC})

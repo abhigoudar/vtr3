@@ -42,7 +42,7 @@ void DenseCostMap::update(const ComputeValueOp& op) {
       op({(i + origin_.x) * dl_, (j + origin_.y) * dl_}, values_(i, j));
 }
 
-template <typename PointCloud, typename ReductionOp = SparseCostMap::AvgOp>
+template <typename PointCloud, typename ReductionOp>
 void SparseCostMap::update(const PointCloud& points,
                            const std::vector<float>& values,
                            const ReductionOp& op) {
