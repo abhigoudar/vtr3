@@ -103,7 +103,7 @@ void LocalizationICPModule::run_(QueryCache &qdata0, OutputCache &output,
     // }
     EdgeTransform T_v_r(T_v_r_vec, T_v_r_cov);
     CLOG(DEBUG, "radar_lidar.localization_icp") << "T_v_r projected: \n"
-                                                << T_v_;
+                                                << T_v_r;
     T_r_v = T_v_r.inverse();
   }
   // find points that are within the radar scan FOV
